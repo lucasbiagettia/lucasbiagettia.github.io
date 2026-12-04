@@ -2,6 +2,8 @@ import os
 import re
 
 POSTS_DIR = 'posts'
+SITE_URL = 'https://lucasbiagetti.com.ar'
+OG_IMAGES_DIR = os.path.join('images', 'og')
 TEMPLATE_FILE = 'post.html'
 
 def get_post_metadata(post_id, lang):
@@ -64,6 +66,19 @@ def generate_seo_pages():
             if len(safe_excerpt) > 160:
                 safe_excerpt = safe_excerpt[:157] + "..."
                 
+            page_url = f"{SITE_URL}/posts_html/{post_id}_{lang}.html"
+            image_tags = ""
+            # Optional social preview image (LinkedIn, X...): images/og/<post_id>_<lang>.png, 1200x627
+            og_image = os.path.join(OG_IMAGES_DIR, f"{post_id}_{lang}.png")
+            if os.path.exists(og_image):
+                image_url = f"{SITE_URL}/{og_image}"
+                image_tags = f"""
+    <meta property="og:image" content="{image_url}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="627">
+    <meta property="og:image:alt" content="{safe_title}">
+    <meta name="twitter:image" content="{image_url}">"""
+
             seo_tags = f"""<title>{title} — Lucas Biagetti</title>
     <meta name="description" content="{safe_excerpt}">
     <meta property="og:title" content="{safe_title}">
@@ -71,7 +86,11 @@ def generate_seo_pages():
     <meta property="og:type" content="article">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{safe_title}">
-    <meta name="twitter:description" content="{safe_excerpt}">"""
+    <meta name="twitter:description" content="{safe_excerpt}">
+    <meta property="og:url" content="{page_url}">
+    <meta property="og:site_name" content="Lucas Biagetti">
+    <meta property="og:locale" content="{'es_AR' if lang == 'es' else 'en_US'}">
+    <link rel="canonical" href="{page_url}">{image_tags}"""
 
             # Inject the new tags, replacing the generic title
             escaped_template = template_html.replace('<title>Article — Lucas Biagetti</title>', seo_tags)

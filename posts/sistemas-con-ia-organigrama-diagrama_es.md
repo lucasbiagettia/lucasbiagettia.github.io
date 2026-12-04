@@ -19,10 +19,13 @@ La idea central es dividir el software en capas lógicas en la que cada componen
 <figure>
 <div class="dg" role="img" aria-label="Arquitectura en capas: presentación, aplicación, dominio e infraestructura; cada capa depende solo de las de abajo.">
   <div class="dg-stack">
-    <div class="dg-layer"><span class="dg-idx">1</span><div><span class="dg-layer-name">Presentación</span><span class="dg-layer-desc">Interacción con el usuario</span></div></div>
-    <div class="dg-layer"><span class="dg-idx">2</span><div><span class="dg-layer-name">Aplicación</span><span class="dg-layer-desc">Orquesta los casos de uso: qué se hace y en qué orden</span></div></div>
-    <div class="dg-layer"><span class="dg-idx">3</span><div><span class="dg-layer-name">Dominio</span><span class="dg-layer-desc">Reglas y capacidades del negocio</span></div></div>
-    <div class="dg-layer"><span class="dg-idx">4</span><div><span class="dg-layer-name">Infraestructura</span><span class="dg-layer-desc">Tecnologías concretas: datos, caché, logging, integraciones</span></div></div>
+    <div class="dg-layer c-blue"><span class="dg-layer-name">Presentación</span><span class="dg-layer-desc">Interacción con el usuario</span></div>
+    <div class="dg-arrow"></div>
+    <div class="dg-layer c-green"><span class="dg-layer-name">Aplicación</span><span class="dg-layer-desc">Orquesta los casos de uso: qué se hace y en qué orden</span></div>
+    <div class="dg-arrow"></div>
+    <div class="dg-layer c-yellow"><span class="dg-layer-name">Dominio</span><span class="dg-layer-desc">Reglas y capacidades del negocio</span></div>
+    <div class="dg-arrow"></div>
+    <div class="dg-layer c-violet"><span class="dg-layer-name">Infraestructura</span><span class="dg-layer-desc">Tecnologías concretas: datos, caché, logging, integraciones</span></div>
   </div>
 </div>
 <figcaption>Cada capa depende solo de las que están debajo. Arquitectura en capas de Evans (2003), en la versión de Esposito y Saltarello (2014).</figcaption>
@@ -52,31 +55,31 @@ Hasta hace poco tiempo la capa de frontend era absolutamente necesaria, avances 
   <div class="dg-eras">
     <div class="dg-era">
       <div class="dg-era-head"><span class="dg-era-name">Ayer</span><span class="dg-era-sub">Frontend y backend</span></div>
-      <div class="dg-node" data-ic="user">Usuario</div>
-      <div class="dg-conn"></div>
-      <div class="dg-node" data-ic="front">Frontend</div>
-      <div class="dg-conn"></div>
-      <div class="dg-node" data-ic="back">Backend</div>
-      <div class="dg-conn"></div>
-      <div class="dg-node is-data" data-ic="data">Datos</div>
+      <div class="dg-node c-white">Usuario</div>
+      <div class="dg-arrow"></div>
+      <div class="dg-node c-blue">Frontend</div>
+      <div class="dg-arrow"></div>
+      <div class="dg-node c-yellow">Backend</div>
+      <div class="dg-arrow"></div>
+      <div class="dg-node c-violet">Datos</div>
     </div>
     <div class="dg-era">
       <div class="dg-era-head"><span class="dg-era-name">Hoy</span><span class="dg-era-sub">El agente usa el backend</span></div>
-      <div class="dg-node" data-ic="user">Usuario</div>
-      <div class="dg-conn"></div>
-      <div class="dg-node is-agent" data-ic="agent">Agente</div>
-      <div class="dg-conn"></div>
-      <div class="dg-node" data-ic="back"><span>Backend<small>herramientas*</small></span></div>
-      <div class="dg-conn"></div>
-      <div class="dg-node is-data" data-ic="data">Datos</div>
+      <div class="dg-node c-white">Usuario</div>
+      <div class="dg-arrow"></div>
+      <div class="dg-node c-green">Agente</div>
+      <div class="dg-arrow"></div>
+      <div class="dg-node c-yellow">Backend<small>herramientas*</small></div>
+      <div class="dg-arrow"></div>
+      <div class="dg-node c-violet">Datos</div>
     </div>
-    <div class="dg-era is-future">
+    <div class="dg-era">
       <div class="dg-era-head"><span class="dg-era-name">Mañana</span><span class="dg-era-sub">El agente habla con los datos</span></div>
-      <div class="dg-node" data-ic="user">Usuario</div>
-      <div class="dg-conn"></div>
-      <div class="dg-node is-agent" data-ic="agent">Agente</div>
-      <div class="dg-conn is-skip"><span class="dg-ghost">Backend</span></div>
-      <div class="dg-node is-data" data-ic="data">Datos</div>
+      <div class="dg-node c-white">Usuario</div>
+      <div class="dg-arrow"></div>
+      <div class="dg-node c-green">Agente</div>
+      <div class="dg-skip"><span class="dg-ghost">Backend</span></div>
+      <div class="dg-node c-violet">Datos</div>
     </div>
   </div>
   <p class="dg-footnote">* Con MCP Apps, las herramientas también devuelven interfaz.</p>
@@ -99,7 +102,7 @@ Dicho de otro modo, aunque en el software de hoy muchas cosas "las resuelva un m
 <figure>
 <div class="dg" role="img" aria-label="Propuesta de capas para sistemas con IA: presentación, aplicación, dominio e infraestructura. Aplicación y dominio forman la inteligencia del producto; los LLMs son infraestructura.">
 <div class="dg-arch">
-  <div class="dg-band">
+  <div class="dg-band c-blue">
     <div class="dg-band-head"><span class="dg-band-name">Presentación</span></div>
     <div class="dg-chips is-4">
       <div class="dg-chip">Dashboard</div>
@@ -109,37 +112,36 @@ Dicho de otro modo, aunque en el software de hoy muchas cosas "las resuelva un m
     </div>
   </div>
   <div class="dg-arrow"></div>
-  <div class="dg-band is-core">
+  <div class="dg-band c-green">
     <div class="dg-band-head"><span class="dg-band-name">Aplicación</span><span class="dg-band-role">orquesta y decide</span></div>
     <div class="dg-chips">
-      <div class="dg-chip is-ai">Agentes</div>
+      <div class="dg-chip">Agentes</div>
       <div class="dg-chip">Flujos deterministas</div>
       <div class="dg-chip">Pipelines</div>
     </div>
   </div>
   <div class="dg-fan"><span></span><span></span><span></span></div>
-  <div class="dg-band is-core">
+  <div class="dg-band c-yellow">
     <div class="dg-band-head"><span class="dg-band-name">Dominio</span><span class="dg-band-role">herramientas</span></div>
-    <div class="dg-chips is-isolated">
-      <div class="dg-chip">Buscador de videos<span class="dg-no" aria-hidden="true">×</span></div>
-      <div class="dg-chip is-ai">Transcriptor<span class="dg-no" aria-hidden="true">×</span></div>
+    <div class="dg-chips">
+      <div class="dg-chip">Buscador de videos</div>
+      <div class="dg-chip">Transcriptor</div>
       <div class="dg-chip">Clasificador</div>
     </div>
     <p class="dg-band-note">Pueden usar IA, pero cada una hace algo acotado y no se llaman entre sí.</p>
   </div>
   <div class="dg-arrow"></div>
-  <div class="dg-band">
+  <div class="dg-band c-violet">
     <div class="dg-band-head"><span class="dg-band-name">Infraestructura</span><span class="dg-band-role">recursos</span></div>
     <div class="dg-chips is-4">
       <div class="dg-chip">Base de datos</div>
       <div class="dg-chip">APIs externas</div>
-      <div class="dg-chip is-ai">LLMs</div>
+      <div class="dg-chip">LLMs</div>
       <div class="dg-chip">Modelos de ML</div>
     </div>
   </div>
   <div class="dg-bracket"><span>Inteligencia del producto</span></div>
 </div>
-<div class="dg-legend"><span class="dg-legend-ai">usa un modelo</span><span class="dg-legend-no">no se llaman entre sí</span></div>
 </div>
 <figcaption>El modelo es infraestructura; la inteligencia vive en el medio. No incluye autenticación ni seguridad: atraviesan todas las capas.</figcaption>
 </figure>

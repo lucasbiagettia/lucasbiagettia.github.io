@@ -19,10 +19,13 @@ The core idea is to divide software into logical layers, where each component is
 <figure>
 <div class="dg" role="img" aria-label="Layered architecture: presentation, application, domain and infrastructure; each layer depends only on the layers below it.">
   <div class="dg-stack">
-    <div class="dg-layer"><span class="dg-idx">1</span><div><span class="dg-layer-name">Presentation</span><span class="dg-layer-desc">User interaction</span></div></div>
-    <div class="dg-layer"><span class="dg-idx">2</span><div><span class="dg-layer-name">Application</span><span class="dg-layer-desc">Orchestrates use cases: what gets done and in what order</span></div></div>
-    <div class="dg-layer"><span class="dg-idx">3</span><div><span class="dg-layer-name">Domain</span><span class="dg-layer-desc">Business rules and capabilities</span></div></div>
-    <div class="dg-layer"><span class="dg-idx">4</span><div><span class="dg-layer-name">Infrastructure</span><span class="dg-layer-desc">Concrete technologies: data, cache, logging, integrations</span></div></div>
+    <div class="dg-layer c-blue"><span class="dg-layer-name">Presentation</span><span class="dg-layer-desc">User interaction</span></div>
+    <div class="dg-arrow"></div>
+    <div class="dg-layer c-green"><span class="dg-layer-name">Application</span><span class="dg-layer-desc">Orchestrates use cases: what gets done and in what order</span></div>
+    <div class="dg-arrow"></div>
+    <div class="dg-layer c-yellow"><span class="dg-layer-name">Domain</span><span class="dg-layer-desc">Business rules and capabilities</span></div>
+    <div class="dg-arrow"></div>
+    <div class="dg-layer c-violet"><span class="dg-layer-name">Infrastructure</span><span class="dg-layer-desc">Concrete technologies: data, cache, logging, integrations</span></div>
   </div>
 </div>
 <figcaption>Each layer depends only on the layers below it. Evans's layered architecture (2003), as presented by Esposito and Saltarello (2014).</figcaption>
@@ -52,31 +55,31 @@ Until recently the frontend layer was absolutely necessary. Advances such as MCP
   <div class="dg-eras">
     <div class="dg-era">
       <div class="dg-era-head"><span class="dg-era-name">Yesterday</span><span class="dg-era-sub">Frontend and backend</span></div>
-      <div class="dg-node" data-ic="user">User</div>
-      <div class="dg-conn"></div>
-      <div class="dg-node" data-ic="front">Frontend</div>
-      <div class="dg-conn"></div>
-      <div class="dg-node" data-ic="back">Backend</div>
-      <div class="dg-conn"></div>
-      <div class="dg-node is-data" data-ic="data">Data</div>
+      <div class="dg-node c-white">User</div>
+      <div class="dg-arrow"></div>
+      <div class="dg-node c-blue">Frontend</div>
+      <div class="dg-arrow"></div>
+      <div class="dg-node c-yellow">Backend</div>
+      <div class="dg-arrow"></div>
+      <div class="dg-node c-violet">Data</div>
     </div>
     <div class="dg-era">
       <div class="dg-era-head"><span class="dg-era-name">Today</span><span class="dg-era-sub">The agent uses the backend</span></div>
-      <div class="dg-node" data-ic="user">User</div>
-      <div class="dg-conn"></div>
-      <div class="dg-node is-agent" data-ic="agent">Agent</div>
-      <div class="dg-conn"></div>
-      <div class="dg-node" data-ic="back"><span>Backend<small>tools*</small></span></div>
-      <div class="dg-conn"></div>
-      <div class="dg-node is-data" data-ic="data">Data</div>
+      <div class="dg-node c-white">User</div>
+      <div class="dg-arrow"></div>
+      <div class="dg-node c-green">Agent</div>
+      <div class="dg-arrow"></div>
+      <div class="dg-node c-yellow">Backend<small>tools*</small></div>
+      <div class="dg-arrow"></div>
+      <div class="dg-node c-violet">Data</div>
     </div>
-    <div class="dg-era is-future">
+    <div class="dg-era">
       <div class="dg-era-head"><span class="dg-era-name">Tomorrow</span><span class="dg-era-sub">The agent talks to the data</span></div>
-      <div class="dg-node" data-ic="user">User</div>
-      <div class="dg-conn"></div>
-      <div class="dg-node is-agent" data-ic="agent">Agent</div>
-      <div class="dg-conn is-skip"><span class="dg-ghost">Backend</span></div>
-      <div class="dg-node is-data" data-ic="data">Data</div>
+      <div class="dg-node c-white">User</div>
+      <div class="dg-arrow"></div>
+      <div class="dg-node c-green">Agent</div>
+      <div class="dg-skip"><span class="dg-ghost">Backend</span></div>
+      <div class="dg-node c-violet">Data</div>
     </div>
   </div>
   <p class="dg-footnote">* With MCP Apps, tools can also return an interface.</p>
@@ -99,7 +102,7 @@ In other words, even if in today's software many things "are solved by a model",
 <figure>
 <div class="dg" role="img" aria-label="Proposed layers for AI systems: presentation, application, domain and infrastructure. Application and domain make up the product's intelligence; LLMs are infrastructure.">
 <div class="dg-arch">
-  <div class="dg-band">
+  <div class="dg-band c-blue">
     <div class="dg-band-head"><span class="dg-band-name">Presentation</span></div>
     <div class="dg-chips is-4">
       <div class="dg-chip">Dashboard</div>
@@ -109,37 +112,36 @@ In other words, even if in today's software many things "are solved by a model",
     </div>
   </div>
   <div class="dg-arrow"></div>
-  <div class="dg-band is-core">
+  <div class="dg-band c-green">
     <div class="dg-band-head"><span class="dg-band-name">Application</span><span class="dg-band-role">orchestrates and decides</span></div>
     <div class="dg-chips">
-      <div class="dg-chip is-ai">Agents</div>
+      <div class="dg-chip">Agents</div>
       <div class="dg-chip">Deterministic flows</div>
       <div class="dg-chip">Pipelines</div>
     </div>
   </div>
   <div class="dg-fan"><span></span><span></span><span></span></div>
-  <div class="dg-band is-core">
+  <div class="dg-band c-yellow">
     <div class="dg-band-head"><span class="dg-band-name">Domain</span><span class="dg-band-role">tools</span></div>
-    <div class="dg-chips is-isolated">
-      <div class="dg-chip">Video search<span class="dg-no" aria-hidden="true">×</span></div>
-      <div class="dg-chip is-ai">Transcriber<span class="dg-no" aria-hidden="true">×</span></div>
+    <div class="dg-chips">
+      <div class="dg-chip">Video search</div>
+      <div class="dg-chip">Transcriber</div>
       <div class="dg-chip">Classifier</div>
     </div>
     <p class="dg-band-note">They can use AI, but each one does something narrow, and they never call each other.</p>
   </div>
   <div class="dg-arrow"></div>
-  <div class="dg-band">
+  <div class="dg-band c-violet">
     <div class="dg-band-head"><span class="dg-band-name">Infrastructure</span><span class="dg-band-role">resources</span></div>
     <div class="dg-chips is-4">
       <div class="dg-chip">Database</div>
       <div class="dg-chip">External APIs</div>
-      <div class="dg-chip is-ai">LLMs</div>
+      <div class="dg-chip">LLMs</div>
       <div class="dg-chip">ML models</div>
     </div>
   </div>
   <div class="dg-bracket"><span>Product intelligence</span></div>
 </div>
-<div class="dg-legend"><span class="dg-legend-ai">uses a model</span><span class="dg-legend-no">never call each other</span></div>
 </div>
 <figcaption>The model is infrastructure; the intelligence lives in the middle. Authentication and security are left out: they cut across every layer.</figcaption>
 </figure>

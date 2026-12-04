@@ -11,254 +11,157 @@
   <link rel="icon" href="images/favicon.ico?v=2" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="posts.js"></script>
 </head>
 
 <body>
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="container hero-content">
-      <img src="images/profile.png" alt="Lucas Biagetti" class="hero-avatar animate-in">
-      <h1 class="animate-in animate-delay-1">Lucas Biagetti</h1>
-      <p class="hero-subtitle animate-in animate-delay-2">AI/ML Engineer & Researcher</p>
-      <p class="hero-description animate-in animate-delay-3">
-        Building production AI systems. Asking hard questions about evaluation,
-        interpretability, and reasoning.
+  <header class="intro container">
+    <img src="images/profile.png" alt="Lucas Biagetti" class="portrait">
+    <div>
+      <h1>Lucas Biagetti</h1>
+      <p class="role">AI/ML Engineer &amp; Researcher</p>
+      <p>Building production AI systems. Asking hard questions about evaluation, interpretability, and reasoning.</p>
+      <p class="inline-links">
+        <a href="https://github.com/lucasbiagettia" target="_blank">GitHub</a><a href="https://www.linkedin.com/in/lucasbiagettia" target="_blank">LinkedIn</a><a href="https://huggingface.co/lucasbiagettia" target="_blank">Hugging Face</a><a href="mailto:lucasbiagetti@gmail.com">Email</a>
       </p>
-      <div class="hero-links animate-in animate-delay-4">
-        <a href="https://github.com/lucasbiagettia" target="_blank">
-          <img src="images/github-mark-white.png" alt=""> GitHub
-        </a>
-        <a href="https://www.linkedin.com/in/lucasbiagettia" target="_blank">
-          <img src="images/LI-In-Bug.png" alt=""> LinkedIn
-        </a>
-        <a href="https://huggingface.co/lucasbiagettia" target="_blank">
-          <img src="images/hf-logo.png" alt=""> Hugging Face
-        </a>
-      </div>
     </div>
-  </section>
+  </header>
 
-  <!-- Blog Section -->
-  <section id="blog">
-    <div class="container">
-      <div class="section-header">
-        <h2>Writing</h2>
-        <p>Research notes, opinions, and longer thoughts</p>
-      </div>
-
-      <div class="blog-list" id="blog-list-container">
+  <main class="container">
+    <section class="home-section" id="blog">
+      <h2>Writing</h2>
+      <ul class="post-list" id="blog-list-container">
         <!-- Posts will be injected here by JavaScript -->
-      </div>
-    </div>
-  </section>
+      </ul>
+    </section>
 
-  <!-- Research Interests -->
-  <section id="research">
-    <div class="container">
-      <div class="section-header">
-        <h2>Research Interests</h2>
-        <p>Questions I keep returning to</p>
+    <section class="home-section" id="research">
+      <h2>Research interests</h2>
+      <div class="entry">
+        <h3>Evaluation without ground truth</h3>
+        <p>How do you distinguish real learning from memorization when there's no correct answer?
+          I faced this building poetry generators and market simulation systems.</p>
+        <p class="meta">Related: PoetGPT, PhantomLabs</p>
       </div>
-      <div class="research-grid">
-        <div class="research-card">
-          <h3><span class="icon">📊</span> Evaluation Without Ground Truth</h3>
-          <p>How do you distinguish real learning from memorization when there's no correct answer?
-            I faced this building poetry generators and market simulation systems.</p>
-          <div class="tags">
-            <span class="tag">PoetGPT</span>
-            <span class="tag">PhantomLabs</span>
-          </div>
-        </div>
-        <div class="research-card">
-          <h3><span class="icon">🔍</span> Interpretability for High-Stakes Decisions</h3>
-          <p>When a model assists investment or education decisions, the "why" matters as much
-            as the output. Building systems with full traceability and auditability.</p>
-          <div class="tags">
-            <span class="tag">Xylence</span>
-            <span class="tag">RAG Systems</span>
-          </div>
-        </div>
-        <div class="research-card">
-          <h3><span class="icon">🧠</span> Reasoning & Chain-of-Thought</h3>
-          <p>Can explicit reasoning compensate for model size? Exploring this question through
-            experiments with CoCoNut and years of coaching mathematical problem-solving.</p>
-          <div class="tags">
-            <span class="tag">CoCoNut</span>
-            <span class="tag">Math Olympiad</span>
-          </div>
-        </div>
+      <div class="entry">
+        <h3>Interpretability for high-stakes decisions</h3>
+        <p>When a model assists investment or education decisions, the "why" matters as much
+          as the output. Building systems with full traceability and auditability.</p>
+        <p class="meta">Related: Xylence, RAG systems</p>
       </div>
-    </div>
-  </section>
+      <div class="entry">
+        <h3>Reasoning and chain-of-thought</h3>
+        <p>Can explicit reasoning compensate for model size? Exploring this question through
+          experiments with CoCoNut and years of coaching mathematical problem-solving.</p>
+        <p class="meta">Related: CoCoNut, Math Olympiad</p>
+      </div>
+    </section>
 
-  <!-- Projects -->
-  <section id="projects">
-    <div class="container">
-      <div class="section-header">
-        <h2>Research Projects</h2>
-        <p>Open-source experiments and demos</p>
+    <section class="home-section" id="projects">
+      <h2>Research projects</h2>
+      <div class="entry">
+        <h3>PoetGPT</h3>
+        <p>Spanish poetry generation using EleutherAI's Pythia model. Built a dataset of
+          ~5,000 poems and a custom tokenizer with special tokens for line/stanza structure.
+          The core challenge: how do you evaluate quality in creative generation?</p>
+        <p class="meta inline-links"><a href="https://poetgptspanish.streamlit.app/" target="_blank">Demo</a><a href="https://github.com/lucasbiagettia/poetGPT" target="_blank">Code</a></p>
       </div>
-      <div class="projects-grid">
-        <div class="project-card">
-          <div class="project-card-content">
-            <h3>PoetGPT</h3>
-            <p>Spanish poetry generation using EleutherAI's Pythia model. Built a dataset of
-              ~5,000 poems and a custom tokenizer with special tokens for line/stanza structure.
-              The core challenge: how do you evaluate quality in creative generation?</p>
-            <div class="project-links">
-              <a href="https://poetgptspanish.streamlit.app/" target="_blank">Demo →</a>
-              <a href="https://github.com/lucasbiagettia/poetGPT" target="_blank">Code →</a>
-            </div>
-          </div>
-        </div>
-        <div class="project-card">
-          <div class="project-card-content">
-            <h3>BorgesBot</h3>
-            <p>Literary style transfer fine-tuned to imitate Jorge Luis Borges. Created
-              my own dataset from his complete works and built the training pipeline from scratch.
-              An experiment in capturing stylistic patterns.</p>
-            <div class="project-links">
-              <a href="https://borgesbot.streamlit.app/" target="_blank">Demo →</a>
-              <a href="https://github.com/lucasbiagettia/BorgesBot" target="_blank">Code →</a>
-            </div>
-          </div>
-        </div>
-        <div class="project-card">
-          <div class="project-card-content">
-            <h3>CoCoNut + GPT-2 Experiment</h3>
-            <p>Implementation of the CoCoNut paper applied to GPT-2. Exploring whether explicit
-              chain-of-thought reasoning can compensate for model size—trading parameters for
-              structured thinking.</p>
-            <div class="project-links">
-              <a href="https://github.com/lucasbiagettia/coconut" target="_blank">Code →</a>
-            </div>
-          </div>
-        </div>
+      <div class="entry">
+        <h3>BorgesBot</h3>
+        <p>Literary style transfer fine-tuned to imitate Jorge Luis Borges. Created
+          my own dataset from his complete works and built the training pipeline from scratch.
+          An experiment in capturing stylistic patterns.</p>
+        <p class="meta inline-links"><a href="https://borgesbot.streamlit.app/" target="_blank">Demo</a><a href="https://github.com/lucasbiagettia/BorgesBot" target="_blank">Code</a></p>
       </div>
-    </div>
-  </section>
+      <div class="entry">
+        <h3>CoCoNut + GPT-2 experiment</h3>
+        <p>Implementation of the CoCoNut paper applied to GPT-2. Exploring whether explicit
+          chain-of-thought reasoning can compensate for model size—trading parameters for
+          structured thinking.</p>
+        <p class="meta inline-links"><a href="https://github.com/lucasbiagettia/coconut" target="_blank">Code</a></p>
+      </div>
+    </section>
 
-  <!-- Experience -->
-  <section id="experience">
-    <div class="container">
-      <div class="section-header">
-        <h2>Experience</h2>
-        <p>Building AI systems in production</p>
-      </div>
-      <div class="experience-list">
-        <div class="experience-item">
-          <div class="experience-meta">
-            <span class="company">Xylence</span>
-            <span class="date">2025 – Present</span>
-          </div>
-          <div class="experience-content">
-            <h3>Head of AI/ML Engineering</h3>
-            <p>Leading the predictive engine that turns unstructured inputs (pitch decks, interviews,
-              web signals) into decision-grade structured data for VCs.</p>
-            <ul>
-              <li>Built technical foundation from scratch: no GitHub to product in beta in &lt;3 months</li>
-              <li>Architecture with full traceability: every output is auditable and explainable</li>
-              <li>Evaluation harnesses for retrieval quality, latency, hallucination rate</li>
-              <li>Leading a team of 5 engineers</li>
-            </ul>
-          </div>
-        </div>
-        <div class="experience-item">
-          <div class="experience-meta">
-            <span class="company">Santex</span>
-            <span class="date">Mar – Sep 2025</span>
-          </div>
-          <div class="experience-content">
-            <h3>Sr. AI Engineer</h3>
-            <p>Rapid prototyping and production deployment of AI solutions.</p>
-            <ul>
-              <li>Voice agents with Whisper + ElevenLabs (&lt;500ms p95 latency)</li>
-              <li>"Prospect cloner" system analyzing interview patterns to create AI personas</li>
-              <li>~2 proofs of concept per week; 30% conversion to product</li>
-            </ul>
-          </div>
-        </div>
-        <div class="experience-item">
-          <div class="experience-meta">
-            <span class="company">NeuralSoft</span>
-            <span class="date">2021 – 2025</span>
-          </div>
-          <div class="experience-content">
-            <h3>AI Specialist</h3>
-            <p>Built production RAG systems deployed to 800+ enterprise clients.</p>
-            <ul>
-              <li>Custom RAG system achieving 93% accuracy across ~2000 queries</li>
-              <li>Domain-agnostic anomaly detection in pure Java with Fourier transforms</li>
-              <li>Time series forecasting and sentiment analysis systems</li>
-              <li>Reduced AI integration costs by 80%</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Background -->
-  <section id="background">
-    <div class="container">
-      <div class="section-header">
-        <h2>Background</h2>
-      </div>
-      <div class="background-grid">
-        <div class="background-card">
-          <h3>Competitive Mathematics</h3>
+    <section class="home-section" id="experience">
+      <h2>Experience</h2>
+      <div class="job">
+        <div class="job-when">2025 – present</div>
+        <div>
+          <h3>Head of AI/ML Engineering <span>· Xylence</span></h3>
+          <p>Leading the predictive engine that turns unstructured inputs (pitch decks, interviews,
+            web signals) into decision-grade structured data for VCs.</p>
           <ul>
-            <li>IMO Selection (2012)</li>
-            <li>Iberoamerican Mathematical Olympiad (2012)</li>
-            <li>Tournament of Towns (2008, 2012, 2013)</li>
-            <li>Coached olympiad students, 2013–2016</li>
-          </ul>
-        </div>
-        <div class="background-card">
-          <h3>Education</h3>
-          <ul>
-            <li>Master's in Pedagogical Sciences — 110/110 with honors, Università della Calabria, Italy</li>
-            <li>Bachelor's & Teaching Degree in Educational Sciences — 8.45/10, Universidad Nacional de Rosario</li>
-            <li>Systems Analyst — 66% completed, UNR</li>
-          </ul>
-        </div>
-        <div class="background-card">
-          <h3>Academic Research</h3>
-          <ul>
-            <li>4 publications in educational anthropology (2016–2018)</li>
-            <li>Including a chapter with ISBN</li>
-            <li>Presentations at UBA, UNC, UNR, CONICET</li>
-            <li>Researcher at Núcleo Antropológico Educativo (UNR, 2014–present)</li>
+            <li>Built technical foundation from scratch: no GitHub to product in beta in &lt;3 months</li>
+            <li>Architecture with full traceability: every output is auditable and explainable</li>
+            <li>Evaluation harnesses for retrieval quality, latency, hallucination rate</li>
+            <li>Leading a team of 5 engineers</li>
           </ul>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer id="contact">
-    <div class="container">
-      <div class="footer-links">
-        <a href="https://github.com/lucasbiagettia" target="_blank">
-          <img src="images/github-mark-white.png" alt="GitHub">
-          GitHub
-        </a>
-        <a href="https://www.linkedin.com/in/lucasbiagettia" target="_blank">
-          <img src="images/LI-In-Bug.png" alt="LinkedIn">
-          LinkedIn
-        </a>
-        <a href="https://huggingface.co/lucasbiagettia" target="_blank">
-          <img src="images/hf-logo.png" alt="HuggingFace">
-          Hugging Face
-        </a>
+      <div class="job">
+        <div class="job-when">Mar – Sep 2025</div>
+        <div>
+          <h3>Sr. AI Engineer <span>· Santex</span></h3>
+          <p>Rapid prototyping and production deployment of AI solutions.</p>
+          <ul>
+            <li>Voice agents with Whisper + ElevenLabs (&lt;500ms p95 latency)</li>
+            <li>"Prospect cloner" system analyzing interview patterns to create AI personas</li>
+            <li>~2 proofs of concept per week; 30% conversion to product</li>
+          </ul>
+        </div>
       </div>
-      <p class="footer-email">
-        <a href="mailto:lucasbiagetti@gmail.com">lucasbiagetti@gmail.com</a>
-      </p>
-      <p class="footer-copyright">© 2026 Lucas Biagetti</p>
+      <div class="job">
+        <div class="job-when">2021 – 2025</div>
+        <div>
+          <h3>AI Specialist <span>· NeuralSoft</span></h3>
+          <p>Built production RAG systems deployed to 800+ enterprise clients.</p>
+          <ul>
+            <li>Custom RAG system achieving 93% accuracy across ~2000 queries</li>
+            <li>Domain-agnostic anomaly detection in pure Java with Fourier transforms</li>
+            <li>Time series forecasting and sentiment analysis systems</li>
+            <li>Reduced AI integration costs by 80%</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section" id="background">
+      <h2>Background</h2>
+      <div class="entry">
+        <h3>Competitive mathematics</h3>
+        <ul>
+          <li>IMO Selection (2012)</li>
+          <li>Iberoamerican Mathematical Olympiad (2012)</li>
+          <li>Tournament of Towns (2008, 2012, 2013)</li>
+          <li>Coached olympiad students, 2013–2016</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <h3>Education</h3>
+        <ul>
+          <li>Master's in Pedagogical Sciences — 110/110 with honors, Università della Calabria, Italy</li>
+          <li>Bachelor's &amp; Teaching Degree in Educational Sciences — 8.45/10, Universidad Nacional de Rosario</li>
+          <li>Systems Analyst — 66% completed, UNR</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <h3>Academic research</h3>
+        <ul>
+          <li>4 publications in educational anthropology (2016–2018)</li>
+          <li>Including a chapter with ISBN</li>
+          <li>Presentations at UBA, UNC, UNR, CONICET</li>
+          <li>Researcher at Núcleo Antropológico Educativo (UNR, 2014–present)</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <span>© 2026 Lucas Biagetti</span>
+      <span class="inline-links"><a href="mailto:lucasbiagetti@gmail.com">lucasbiagetti@gmail.com</a><a href="https://github.com/lucasbiagettia" target="_blank">GitHub</a><a href="https://www.linkedin.com/in/lucasbiagettia" target="_blank">LinkedIn</a></span>
     </div>
   </footer>
 
@@ -267,7 +170,7 @@
       const blogContainer = document.getElementById("blog-list-container");
 
       if (!BLOG_POSTS || BLOG_POSTS.length === 0) {
-        blogContainer.innerHTML = '<p class="no-posts">No posts yet. Check back soon!</p>';
+        blogContainer.innerHTML = '<li class="no-posts">No posts yet.</li>';
         return;
       }
 
@@ -314,15 +217,13 @@
             const dateFormatted = dateObj.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
             return `
-              <article class="blog-card">
-                <div class="blog-meta">
-                  <time datetime="${post.date}">${dateFormatted}</time>
-                  <span class="blog-tag">Research</span>
+              <li>
+                <time datetime="${post.date}">${dateFormatted}</time>
+                <div>
+                  <h3><a href="posts_html/${post.id}_${lang}.html">${title}</a></h3>
+                  <p>${excerpt}</p>
                 </div>
-                <h3><a href="posts_html/${post.id}_${lang}.html">${title}</a></h3>
-                <p class="blog-excerpt">${excerpt}</p>
-                <a href="posts_html/${post.id}_${lang}.html" class="read-more">Read article →</a>
-              </article>
+              </li>
             `;
           })
           .catch(() => ''); // Silently skip error, meaning file isn't uploaded yet
@@ -330,7 +231,7 @@
 
       Promise.all(htmlPromises).then(htmls => {
         const finalHtml = htmls.filter(h => h).join('');
-        blogContainer.innerHTML = finalHtml || '<p class="no-posts">No posts found.</p>';
+        blogContainer.innerHTML = finalHtml || '<li class="no-posts">No posts found.</li>';
       });
     });
   </script>

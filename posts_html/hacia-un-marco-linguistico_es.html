@@ -12,9 +12,13 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Hacia un marco lingüístico para reflexionar sobre los modelos de lenguaje o ¿Cómo construimos las palabras que nos faltan?">
     <meta name="twitter:description" content="Como los modelos de lenguaje se expresan, precisamente, con lenguaje natural, tendemos a antropomorfizarlos y hablar de ellos como si fueran humanos. Usamos ...">
+    <meta property="og:url" content="https://lucasbiagetti.com.ar/posts_html/hacia-un-marco-linguistico_es.html">
+    <meta property="og:site_name" content="Lucas Biagetti">
+    <meta property="og:locale" content="es_AR">
+    <link rel="canonical" href="https://lucasbiagetti.com.ar/posts_html/hacia-un-marco-linguistico_es.html">
     <!-- Assets are now one directory up since this file lives in posts_html/ -->
     <link rel="icon" href="../images/favicon.ico?v=2" type="image/x-icon">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../styles.css">
 
     <!-- Markdown parser (marked.js) -->
@@ -30,11 +34,11 @@
 </head>
 
 <body>
-    <!-- Minimal Header for internal pages -->
     <header class="site-header">
-        <div class="container header-container">
+        <div class="container">
             <a href="../index.html" class="site-title">Lucas Biagetti</a>
             <nav class="site-nav">
+                <a href="../index.html#blog">Writing</a>
                 <a href="../index.html#research">Research</a>
                 <a href="../index.html#projects">Projects</a>
             </nav>
@@ -60,28 +64,14 @@
         </div>
 
         <div class="post-footer">
-            <a href="../index.html" class="back-link">← Back to Home</a>
+            <a href="../index.html" class="back-link">← Lucas Biagetti</a>
         </div>
     </article>
 
-    <!-- Footer -->
-    <footer id="contact">
+    <footer class="site-footer" id="contact">
         <div class="container">
-            <div class="footer-links">
-                <a href="https://github.com/lucasbiagettia" target="_blank">
-                    <img src="../images/github-mark-white.png" alt="GitHub"> GitHub
-                </a>
-                <a href="https://www.linkedin.com/in/lucasbiagettia" target="_blank">
-                    <img src="../images/LI-In-Bug.png" alt="LinkedIn"> LinkedIn
-                </a>
-                <a href="https://huggingface.co/lucasbiagettia" target="_blank">
-                    <img src="../images/hf-logo.png" alt="HuggingFace"> Hugging Face
-                </a>
-            </div>
-            <p class="footer-email">
-                <a href="mailto:lucasbiagetti@gmail.com">lucasbiagetti@gmail.com</a>
-            </p>
-            <p class="footer-copyright">© 2026 Lucas Biagetti</p>
+            <span>© 2026 Lucas Biagetti</span>
+            <span class="inline-links"><a href="mailto:lucasbiagetti@gmail.com">lucasbiagetti@gmail.com</a><a href="https://github.com/lucasbiagettia" target="_blank">GitHub</a><a href="https://www.linkedin.com/in/lucasbiagettia" target="_blank">LinkedIn</a></span>
         </div>
     </footer>
 
@@ -121,7 +111,7 @@
             }
 
             // Set Author dynamically based on active language
-            const authorText = lang === 'es' ? ' — por Lucas Biagetti' : ' — by Lucas Biagetti';
+            const authorText = lang === 'es' ? 'por Lucas Biagetti' : 'by Lucas Biagetti';
             document.getElementById('post-author').innerText = authorText;
 
             // Setup language toggle UI
